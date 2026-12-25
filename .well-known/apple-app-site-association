@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8D4P5R4Z5M.com.nigelindustries.barelyemployablemonsters"],
+        "components": [{ "/": "/beat" }, { "/": "/beat/" }]
+      }
+    ]
+  }
+}

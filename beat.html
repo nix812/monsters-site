@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Can you beat me? Barely Employable Monsters</title>
+<meta name="description" content="One silly job a day. Tap to try the one your friend just did.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Think you can beat me?">
+<meta property="og:description" content="Tap to try the job I just did.">
+<meta property="og:site_name" content="Barely Employable Monsters">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://monsters.lastgradient.com/beat">
+<meta property="og:image" content="https://monsters.lastgradient.com/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C4EBCB">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.svg" alt="Barely Employable Monsters">
+  <img class="doug" src="doug.png" alt="Doug, a pink furry monster, stuck in a snack machine">
+  <section>
+    <h1 id="dare">Think you can beat your friend?</h1>
+    <p>It’s one silly job, and you get the same one your friend had.</p>
+    <a class="go" id="open" href="bemonsters://beat">Open the game</a>
+    <p id="get">Don’t have it yet? The game isn’t in the App Store so far. Once it’s on your iPhone, tap the link in your friend’s message again.</p>
+  </section>
+</main>
+<script>
+// The game's App Store address goes here once it's out.
+const APP_STORE = '';
+// The same as Challenge.swift: day.score.name, after the #. A browser never sends that part to the website.
+const note = location.hash.slice(1), bits = note.split('.');
+if (bits.length >= 3 && /^\d{1,6}$/.test(bits[0]) && /^\d{1,4}$/.test(bits[1]) && +bits[1] <= 1000) {
+  let name = '';
+  try { name = decodeURIComponent(bits.slice(2).join('.')); } catch {}
+  name = [...name.replace(/[^\p{L}\p{N} .'’-]/gu, '').trim()].slice(0, 12).join('').trim();
+  document.getElementById('dare').textContent = (name || 'Your friend') + ' got ' + +bits[1] + '. Can you beat that?';
+  document.getElementById('open').href = 'bemonsters://beat#' + note;
+}
+if (APP_STORE) {
+  const get = document.getElementById('get'), link = document.createElement('a');
+  link.href = APP_STORE; link.textContent = 'Get it from the App Store';
+  get.replaceChildren('Don’t have it yet? ', link, '. Then tap the link in your friend’s message again.');
+}
+</script>
+</body>
+</html>
