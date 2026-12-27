@@ -12,3 +12,14 @@ p { margin: 0; }
 .go { display: block; margin: 16px 0; padding: 14px; text-align: center; color: #24153A; background: #FFC531; border: 4px solid #24153A; border-radius: 18px; box-shadow: 0 5px 0 #24153A; font: 400 clamp(17px, 5.2vw, 21px)/1.2 Chango, system-ui, sans-serif; text-decoration: none; }
 .go:active { transform: translateY(4px); box-shadow: 0 1px 0 #24153A; }
 p a { color: inherit; }
+.read { max-width: 640px; justify-content: flex-start; }
+.read .home { display: block; width: 200px; margin: 0 auto; }
+.read .logo { display: block; width: 100%; }
+.read section { font-weight: 500; }
+.read h2 { font: 800 21px/1.2 Baloo, system-ui, sans-serif; margin: 24px 0 4px; }
+.read p + p { margin-top: 10px; }
+.read ul { margin: 6px 0 10px; padding-left: 22px; }
+.read li { margin-bottom: 5px; }
+.read section a, .foot a { color: #B3261E; }
+.read .small { font-size: 16px; }
+.foot { text-align: center; font-size: 16px; }
