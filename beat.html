@@ -37,7 +37,7 @@
 const APP_STORE = '';
 // The same as Challenge.swift: day.score.name, after the #. A browser never sends that part to the website.
 const note = location.hash.slice(1), bits = note.split('.');
-if (bits.length >= 3 && /^\d{1,6}$/.test(bits[0]) && /^\d{1,4}$/.test(bits[1]) && +bits[1] <= 1000) {
+if (bits.length >= 3 && /^\d{1,6}$/.test(bits[0]) && /^\d{1,5}$/.test(bits[1])) {
   let name = '';
   try { name = decodeURIComponent(bits.slice(2).join('.')); } catch {}
   name = [...name.replace(/[^\p{L}\p{N} .'’-]/gu, '').trim()].slice(0, 12).join('').trim();
